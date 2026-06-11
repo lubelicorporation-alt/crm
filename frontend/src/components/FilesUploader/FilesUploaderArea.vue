@@ -1,6 +1,6 @@
 <template>
   <div v-if="showWebLink">
-    <TextInput v-model="webLink" placeholder="https://example.com" />
+    <TextInput v-model="webLink" placeholder="https://jasadani.com" />
   </div>
   <div v-else-if="showCamera">
     <video v-show="!cameraImage" ref="video" class="rounded" autoplay></video>

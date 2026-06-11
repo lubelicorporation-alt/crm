@@ -1,8 +1,8 @@
 app_name = "crm"
-app_title = "Frappe CRM"
-app_publisher = "Frappe Technologies Pvt. Ltd."
+app_title = "Jasadani CRM"
+app_publisher = "Lubeli Corporation. Ltd."
 app_description = "Kick-ass Open Source CRM"
-app_email = "shariq@frappe.io"
+app_email = "admin@jasadani.com"
 app_license = "AGPLv3"
 app_icon_url = "/assets/crm/images/logo.svg"
 app_icon_title = "CRM"
@@ -322,7 +322,7 @@ standard_dropdown_items = [
 	},
 	{
 		"name1": "login_to_fc",
-		"label": "Login to Frappe Cloud",
+		"label": "Login to Jasadani Dashboard",
 		"type": "Route",
 		"route": "#",
 		"is_standard": 1,

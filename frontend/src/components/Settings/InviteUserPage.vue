@@ -30,7 +30,7 @@
         <FormControl
           type="textarea"
           :label="__('Invite By Email')"
-          placeholder="user1@example.com, user2@example.com, ..."
+          placeholder="admin@jasadani.com, sales@jasadani.com, ..."
           :debounce="100"
           :disabled="inviteByEmail.loading"
           :description="

@@ -19,7 +19,7 @@ const fixedFields = [
     label: __('Email ID'),
     name: 'email_id',
     type: 'email',
-    placeholder: 'johndoe@example.com',
+    placeholder: 'admin@jasadani.com',
   },
 ]
 

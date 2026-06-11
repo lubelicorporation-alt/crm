@@ -84,9 +84,9 @@ def _create_comments(lead_names, session_user, owner_1, owner_2, full_names, now
 def _create_communications(lead_names, session_user, owner_1, full_names, now):
 	# Lead emails used for recipient/sender fields
 	lead_emails = {
-		lead_names[0]: "alice.johnson@example.com",
-		lead_names[1]: "bob.martinez@example.com",
-		lead_names[3]: "david.lee@example.com",
+		lead_names[0]: "alice.johnson@jasadani.com",
+		lead_names[1]: "bob.martinez@jasadani.com",
+		lead_names[3]: "david.lee@jasadani.com",
 	}
 
 	comms_data = [
@@ -94,7 +94,7 @@ def _create_communications(lead_names, session_user, owner_1, full_names, now):
 			"lead": lead_names[0],
 			"owner": session_user,
 			"sent_or_received": "Sent",
-			"subject": "Following up on our discovery call — Acme Corp",
+			"subject": "Following up on our discovery call — Lubeli Corp",
 			"content": (
 				"<p>Hi Alice,</p>"
 				"<p>It was great speaking with you earlier today. As discussed, I'm sharing our "
@@ -110,13 +110,13 @@ def _create_communications(lead_names, session_user, owner_1, full_names, now):
 			"lead": lead_names[1],
 			"owner": owner_1,
 			"sent_or_received": "Received",
-			"subject": "Re: CRM Demo Request — Globex Industries",
+			"subject": "Re: CRM Demo Request — Lubeli Corporation",
 			"content": (
 				"<p>Hi,</p>"
 				"<p>Thanks for reaching out. We'd definitely like to see a live demo, specifically "
 				"around pipeline management and email integration. Can we schedule something for "
 				"next Tuesday at 2 PM?</p>"
-				"<p>Best,<br>Bob Martinez<br>CEO, Globex Industries</p>"
+				"<p>Best,<br>Aji<br>CEO, Lubeli Corporation</p>"
 			),
 			"sender": lead_emails[lead_names[1]],
 			"recipients": owner_1,
@@ -126,7 +126,7 @@ def _create_communications(lead_names, session_user, owner_1, full_names, now):
 			"lead": lead_names[3],
 			"owner": owner_1,
 			"sent_or_received": "Sent",
-			"subject": "CRM Pricing Proposal — TechStart Inc (15 seats)",
+			"subject": "CRM Pricing Proposal — Lubeli Corporation (15 seats)",
 			"content": (
 				"<p>Hi David,</p>"
 				"<p>Great connecting with your team today — really glad the API walkthrough was "

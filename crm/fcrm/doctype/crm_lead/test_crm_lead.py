@@ -31,14 +31,14 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="John",
 			last_name="Doe",
-			email="john.doe@example.com",
+			email="john.doe@jasadani.com",
 			mobile_no="+1234567890",
 		)
 
 		self.assertTrue(lead.name)
 		self.assertEqual(lead.first_name, "John")
 		self.assertEqual(lead.last_name, "Doe")
-		self.assertEqual(lead.email, "john.doe@example.com")
+		self.assertEqual(lead.email, "john.doe@jasadani.com")
 		self.assertEqual(lead.lead_name, "John Doe")
 
 	def test_lead_name_with_salutation(self):
@@ -48,7 +48,7 @@ class TestCRMLead(IntegrationTestCase):
 			first_name="James",
 			middle_name="Robert",
 			last_name="Smith",
-			email="james.smith@example.com",
+			email="james.smith@jasadani.com",
 		)
 
 		self.assertEqual(lead.lead_name, "Mr James Robert Smith")
@@ -74,7 +74,7 @@ class TestCRMLead(IntegrationTestCase):
 		self.assertEqual(lead1.title, "Tech Corp")
 
 		# Test 2: lead_name from email prefix when no first_name or organization
-		lead2 = frappe.get_doc({"doctype": "CRM Lead", "email": "contact@company.com"})
+		lead2 = frappe.get_doc({"doctype": "CRM Lead", "email": "contact@jasadani.com"})
 		lead2.flags.ignore_mandatory = True
 		lead2.insert()
 		self.assertEqual(lead2.lead_name, "contact")
@@ -99,7 +99,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Alice",
 			organization="Acme Corp",
-			email="alice@acme.com",
+			email="alice@jasadani.com",
 		)
 
 		# Title should be organization if provided, otherwise lead_name
@@ -107,7 +107,7 @@ class TestCRMLead(IntegrationTestCase):
 
 		lead2 = create_lead(
 			first_name="Bob",
-			email="bob@example.com",
+			email="bob@jasadani.com",
 		)
 
 		self.assertEqual(lead2.title, "Bob")
@@ -118,8 +118,8 @@ class TestCRMLead(IntegrationTestCase):
 		with self.assertRaises(frappe.exceptions.ValidationError) as context:
 			create_lead(
 				first_name="Test",
-				email="crm.user1@example.com",
-				lead_owner="crm.user1@example.com",
+				email="crm.user1@jasadani.com",
+				lead_owner="crm.user1@jasadani.com",
 			)
 		self.assertIn("Lead Owner cannot be same as the Lead Email Address", str(context.exception))
 
@@ -129,7 +129,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Owner",
 			last_name="Test",
-			email="ownertest@example.com",
+			email="ownertest@jasadani.com",
 		)
 
 		self.assertFalse(lead.lead_owner)
@@ -173,15 +173,15 @@ class TestCRMLead(IntegrationTestCase):
 		)
 		self.assertEqual(len(after_docshares), initial_docshare_count)
 
-		lead.lead_owner = "crm.user1@example.com"
+		lead.lead_owner = "crm.user1@jasadani.com"
 		lead.save()
 		lead.reload()
 
 		# Verify new owner is assigned and shared
-		self.assertEqual(lead.lead_owner, "crm.user1@example.com")
+		self.assertEqual(lead.lead_owner, "crm.user1@jasadani.com")
 		new_docshare = frappe.db.exists(
 			"DocShare",
-			{"user": "crm.user1@example.com", "share_name": lead.name, "share_doctype": "CRM Lead"},
+			{"user": "crm.user1@jasadani.com", "share_name": lead.name, "share_doctype": "CRM Lead"},
 		)
 		self.assertTrue(new_docshare)
 
@@ -213,7 +213,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Michael",
 			last_name="Jordan",
-			email="mj@bulls.com",
+			email="mj@jasadani.com",
 			mobile_no="+1234567890",
 			phone="+0987654321",
 			organization="Chicago Bulls",
@@ -227,7 +227,7 @@ class TestCRMLead(IntegrationTestCase):
 		contact = frappe.get_doc("Contact", contact_name)
 		self.assertEqual(contact.first_name, "Michael")
 		self.assertEqual(contact.last_name, "Jordan")
-		self.assertEqual(contact.email_id, "mj@bulls.com")
+		self.assertEqual(contact.email_id, "mj@jasadani.com")
 		self.assertEqual(contact.mobile_no, "+1234567890")
 		self.assertEqual(contact.company_name, "Chicago Bulls")
 		self.assertEqual(contact.designation, "Player")
@@ -237,7 +237,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Steve",
 			last_name="Jobs",
-			email="steve@apple.com",
+			email="steve@jasadani.com",
 			organization="Apple Inc",
 			website="https://apple.com",
 			annual_revenue=1000000,
@@ -257,7 +257,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead1 = create_lead(
 			first_name="Person",
 			last_name="One",
-			email="person1@example.com",
+			email="person1@jasadani.com",
 			organization="Existing Corp",
 		)
 		org_name1 = lead1.create_organization()
@@ -266,7 +266,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead2 = create_lead(
 			first_name="Person",
 			last_name="Two",
-			email="person2@example.com",
+			email="person2@jasadani.com",
 			organization="Existing Corp",
 		)
 		org_name2 = lead2.create_organization()
@@ -279,7 +279,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead1 = create_lead(
 			first_name="John",
 			last_name="Existing",
-			email="existing@example.com",
+			email="existing@jasadani.com",
 			mobile_no="+1111111111",
 		)
 		lead1.create_contact()
@@ -287,7 +287,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead2 = create_lead(
 			first_name="Jane",
 			last_name="Duplicate",
-			email="existing@example.com",
+			email="existing@jasadani.com",
 			mobile_no="+2222222222",
 		)
 
@@ -301,7 +301,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Deal",
 			last_name="Maker",
-			email="dealmaker@example.com",
+			email="dealmaker@jasadani.com",
 			mobile_no="+1234567890",
 			organization="Deal Corp",
 			annual_revenue=500000,
@@ -328,7 +328,7 @@ class TestCRMLead(IntegrationTestCase):
 		contact = frappe.get_doc("Contact", contact_name)
 		self.assertEqual(contact.first_name, "Deal")
 		self.assertEqual(contact.last_name, "Maker")
-		self.assertEqual(contact.email_id, "dealmaker@example.com")
+		self.assertEqual(contact.email_id, "dealmaker@jasadani.com")
 
 		# Verify organization was created
 		org = frappe.get_doc("CRM Organization", deal.organization)
@@ -360,7 +360,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Existing",
 			last_name="Contact",
-			email="existing@contact.com",
+			email="existing@jasadani.com",
 			organization="Existing Org Inc",
 		)
 
@@ -383,7 +383,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="API",
 			last_name="Test",
-			email="apitest@example.com",
+			email="apitest@jasadani.com",
 			mobile_no="+5555555555",
 			organization="API Test Corp",
 			annual_revenue=300000,
@@ -409,7 +409,7 @@ class TestCRMLead(IntegrationTestCase):
 		contact_name = deal.contacts[0].contact
 		contact = frappe.get_doc("Contact", contact_name)
 		self.assertEqual(contact.first_name, "API")
-		self.assertEqual(contact.email_id, "apitest@example.com")
+		self.assertEqual(contact.email_id, "apitest@jasadani.com")
 
 		# Verify organization was created
 		org = frappe.get_doc("CRM Organization", deal.organization)
@@ -424,7 +424,7 @@ class TestCRMLead(IntegrationTestCase):
 				"doctype": "Contact",
 				"first_name": "API",
 				"last_name": "Contact",
-				"email_ids": [{"email_id": "apicontact@example.com", "is_primary": 1}],
+				"email_ids": [{"email_id": "apicontact@jasadani.com", "is_primary": 1}],
 			}
 		).insert()
 
@@ -441,7 +441,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="API",
 			last_name="Lead",
-			email="apilead@example.com",
+			email="apilead@jasadani.com",
 			organization="Should Be Replaced",
 		)
 
@@ -468,7 +468,7 @@ class TestCRMLead(IntegrationTestCase):
 		lead = create_lead(
 			first_name="Copy",
 			last_name="Test",
-			email="copytest@example.com",
+			email="copytest@jasadani.com",
 			mobile_no="+9999999999",
 			organization="Copy Test Inc",
 			website="https://copytest.com",
@@ -493,19 +493,19 @@ class TestCRMLead(IntegrationTestCase):
 			lead_owner="Administrator",
 		)
 
-		lead.assign_agent("crm.user1@example.com")
+		lead.assign_agent("crm.user1@jasadani.com")
 
 		lead_assignees = lead.get_assigned_users()
 
 		self.assertIn("Administrator", lead_assignees)
-		self.assertIn("crm.user1@example.com", lead_assignees)
+		self.assertIn("crm.user1@jasadani.com", lead_assignees)
 
 		deal_name = lead.convert_to_deal()
 		deal = frappe.get_doc("CRM Deal", deal_name)
 
 		deal_assignees = deal.get_assigned_users()
 		self.assertIn("Administrator", deal_assignees)
-		self.assertIn("crm.user1@example.com", deal_assignees)
+		self.assertIn("crm.user1@jasadani.com", deal_assignees)
 
 
 def create_lead(**kwargs):

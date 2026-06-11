@@ -31,7 +31,7 @@
           :fetchUsers="true"
           :existingEmails="[
             ...users.data.crmUsers.map((user) => user.name),
-            'admin@example.com',
+            'admin@jasadani.com',
           ]"
           :error-message="
             (value) => __('{0} is an invalid email address', [value])

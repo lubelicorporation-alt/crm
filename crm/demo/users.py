@@ -5,7 +5,7 @@ from frappe.query_builder import DocType
 
 DEMO_USERS = [
 	{
-		"email": "sarah.demo@example.com",
+		"email": "sarah.demo@jasadani.com",
 		"first_name": "Sarah",
 		"last_name": "Connor",
 		"mobile_no": "+1 555 100 0002",
@@ -13,7 +13,7 @@ DEMO_USERS = [
 		"avatar": "/assets/crm/images/demo/sarah-connor.png",
 	},
 	{
-		"email": "john.demo@example.com",
+		"email": "john.demo@jasadani.com",
 		"first_name": "John",
 		"last_name": "Parker",
 		"mobile_no": "+1 555 100 0003",
@@ -21,7 +21,7 @@ DEMO_USERS = [
 		"avatar": "/assets/crm/images/demo/john-parker.png",
 	},
 	{
-		"email": "emily.demo@example.com",
+		"email": "emily.demo@jasadani.com",
 		"first_name": "Emily",
 		"last_name": "Chen",
 		"mobile_no": "+1 555 100 0004",

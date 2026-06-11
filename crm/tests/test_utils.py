@@ -169,7 +169,7 @@ class TestUpdateModifiedTimestamp(IntegrationTestCase):
 			{
 				"doctype": "CRM Lead",
 				"first_name": "Test",
-				"email": "test.ts@example.com",
+				"email": "test.ts@jasadani.com",
 			}
 		)
 		lead.insert(ignore_permissions=True)
@@ -313,7 +313,7 @@ class TestUpdateCommunicationStatus(IntegrationTestCase):
 			{
 				"doctype": "CRM Lead",
 				"first_name": "CommTest" + suffix,
-				"email": f"commtest{suffix}@example.com",
+				"email": f"commtest{suffix}@jasadani.com",
 			}
 		)
 		lead.insert(ignore_permissions=True)
@@ -464,7 +464,7 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 			{
 				"doctype": "Email Account",
 				"email_account_name": "Test CRM Incoming",
-				"email_id": "test-crm-incoming@example.com",
+				"email_id": "test-crm-incoming@jasadani.com",
 				"enable_incoming": 1,
 				"create_lead_from_incoming_email": create_lead,
 			}
@@ -494,18 +494,18 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 	def test_lead_created_from_incoming_email(self):
 		"""An unreferenced incoming email should create a new CRM Lead."""
 		email_account = self._make_email_account()
-		doc = self._incoming_comm("newlead@example.com", email_account.name, sender_full_name="New Lead")
+		doc = self._incoming_comm("newlead@jasadani.com", email_account.name, sender_full_name="New Lead")
 		doc.insert(ignore_permissions=True)
 
-		self.assertTrue(frappe.db.exists("CRM Lead", {"email": "newlead@example.com"}))
+		self.assertTrue(frappe.db.exists("CRM Lead", {"email": "newlead@jasadani.com"}))
 
 	def test_lead_not_created_when_setting_disabled(self):
 		"""When create_lead_from_incoming_email is off on the Email Account, no lead is created."""
 		email_account = self._make_email_account(create_lead=0)
-		doc = self._incoming_comm("disabled@example.com", email_account.name)
+		doc = self._incoming_comm("disabled@jasadani.com", email_account.name)
 		doc.insert(ignore_permissions=True)
 
-		self.assertFalse(frappe.db.exists("CRM Lead", {"email": "disabled@example.com"}))
+		self.assertFalse(frappe.db.exists("CRM Lead", {"email": "disabled@jasadani.com"}))
 
 	def test_lead_not_created_when_no_email_account(self):
 		"""A Communication without an email_account should not create a lead."""
@@ -516,7 +516,7 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 				"communication_medium": "Email",
 				"sent_or_received": "Received",
 				"subject": "No email account",
-				"sender": "noaccount@example.com",
+				"sender": "noaccount@jasadani.com",
 			}
 		)
 		with patch("frappe.new_doc") as mock_new_doc:
@@ -527,32 +527,32 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 		"""A Communication with an existing reference should not create a new lead."""
 		email_account = self._make_email_account()
 		existing = frappe.get_doc(
-			{"doctype": "CRM Lead", "first_name": "RefLead", "email": "reflead@example.com"}
+			{"doctype": "CRM Lead", "first_name": "RefLead", "email": "reflead@jasadani.com"}
 		)
 		existing.insert(ignore_permissions=True)
 
 		doc = self._incoming_comm(
-			"referenced@example.com",
+			"referenced@jasadani.com",
 			email_account.name,
 			reference_doctype="CRM Lead",
 			reference_name=existing.name,
 		)
 		doc.insert(ignore_permissions=True)
 
-		self.assertFalse(frappe.db.exists("CRM Lead", {"email": "referenced@example.com"}))
+		self.assertFalse(frappe.db.exists("CRM Lead", {"email": "referenced@jasadani.com"}))
 
 	def test_lead_not_created_when_lead_already_exists_for_sender(self):
 		"""No duplicate lead should be created when a lead with the sender email already exists."""
 		email_account = self._make_email_account()
 		existing = frappe.get_doc(
-			{"doctype": "CRM Lead", "first_name": "Existing", "email": "dupe@example.com"}
+			{"doctype": "CRM Lead", "first_name": "Existing", "email": "dupe@jasadani.com"}
 		)
 		existing.insert(ignore_permissions=True)
 
-		doc = self._incoming_comm("dupe@example.com", email_account.name)
+		doc = self._incoming_comm("dupe@jasadani.com", email_account.name)
 		doc.insert(ignore_permissions=True)
 
-		self.assertEqual(frappe.db.count("CRM Lead", {"email": "dupe@example.com"}), 1)
+		self.assertEqual(frappe.db.count("CRM Lead", {"email": "dupe@jasadani.com"}), 1)
 
 	def test_lead_not_created_for_non_communication_doctype(self):
 		"""Calling the function with a non-Communication doc should be a no-op."""
@@ -578,7 +578,7 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 				"communication_medium": "Email",
 				"sent_or_received": "Sent",
 				"subject": "Sent notification",
-				"sender": "sent@example.com",
+				"sender": "sent@jasadani.com",
 			}
 		)
 		with patch("frappe.new_doc") as mock_new_doc:
@@ -588,42 +588,42 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 	def test_lead_first_name_from_sender_full_name(self):
 		"""The lead's first_name should come from sender_full_name when present."""
 		email_account = self._make_email_account()
-		doc = self._incoming_comm("fullname@example.com", email_account.name, sender_full_name="Jane Doe")
+		doc = self._incoming_comm("fullname@jasadani.com", email_account.name, sender_full_name="Jane Doe")
 		create_lead_from_incoming_email(doc)
 
 		lead = frappe.db.get_values(
-			"CRM Lead", {"email": "fullname@example.com"}, ["first_name", "last_name"], as_dict=True
+			"CRM Lead", {"email": "fullname@jasadani.com"}, ["first_name", "last_name"], as_dict=True
 		)
 		self.assertEqual(lead, [{"first_name": "Jane", "last_name": "Doe"}])
 
 	def test_lead_first_name_falls_back_to_email_prefix(self):
 		"""When sender_full_name is absent, the email prefix should be used as first_name."""
 		email_account = self._make_email_account()
-		doc = self._incoming_comm("prefix@example.com", email_account.name)
+		doc = self._incoming_comm("prefix@jasadani.com", email_account.name)
 		create_lead_from_incoming_email(doc)
 
-		lead = frappe.db.get_value("CRM Lead", {"email": "prefix@example.com"}, "first_name")
+		lead = frappe.db.get_value("CRM Lead", {"email": "prefix@jasadani.com"}, "first_name")
 		self.assertEqual(lead, "prefix")
 
 	def test_lead_last_name_empty_for_single_word_sender_full_name(self):
 		"""When sender_full_name is a single word, last_name should be empty."""
 		email_account = self._make_email_account()
-		doc = self._incoming_comm("singlename@example.com", email_account.name, sender_full_name="Mononym")
+		doc = self._incoming_comm("singlename@jasadani.com", email_account.name, sender_full_name="Mononym")
 		create_lead_from_incoming_email(doc)
 
 		lead = frappe.db.get_values(
-			"CRM Lead", {"email": "singlename@example.com"}, ["first_name", "last_name"], as_dict=True
+			"CRM Lead", {"email": "singlename@jasadani.com"}, ["first_name", "last_name"], as_dict=True
 		)
 		self.assertEqual(lead, [{"first_name": "Mononym", "last_name": ""}])
 
 	def test_communication_linked_back_to_created_lead(self):
 		"""After lead creation, the communication's reference_doctype and reference_name should point to the new lead."""
 		email_account = self._make_email_account()
-		doc = self._incoming_comm("linked@example.com", email_account.name, sender_full_name="Link Test")
+		doc = self._incoming_comm("linked@jasadani.com", email_account.name, sender_full_name="Link Test")
 		create_lead_from_incoming_email(doc)
 
 		self.assertEqual(doc.reference_doctype, "CRM Lead")
-		lead_name = frappe.db.get_value("CRM Lead", {"email": "linked@example.com"}, "name")
+		lead_name = frappe.db.get_value("CRM Lead", {"email": "linked@jasadani.com"}, "name")
 		self.assertEqual(doc.reference_name, lead_name)
 
 	def test_lead_source_set_to_email_when_source_exists(self):
@@ -632,10 +632,10 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 			frappe.get_doc({"doctype": "CRM Lead Source", "name": "Email"}).insert(ignore_permissions=True)
 
 		email_account = self._make_email_account()
-		doc = self._incoming_comm("leadsource@example.com", email_account.name)
+		doc = self._incoming_comm("leadsource@jasadani.com", email_account.name)
 		create_lead_from_incoming_email(doc)
 
-		source = frappe.db.get_value("CRM Lead", {"email": "leadsource@example.com"}, "source")
+		source = frappe.db.get_value("CRM Lead", {"email": "leadsource@jasadani.com"}, "source")
 		self.assertEqual(source, "Email")
 
 	def test_lead_created_for_sent_communication_with_communication_type(self):
@@ -653,10 +653,10 @@ class TestCreateLeadFromIncomingEmail(IntegrationTestCase):
 				"communication_medium": "Email",
 				"sent_or_received": "Sent",
 				"subject": "Sent communication type",
-				"sender": "sentcomm@example.com",
+				"sender": "sentcomm@jasadani.com",
 				"email_account": email_account.name,
 			}
 		)
 		create_lead_from_incoming_email(doc)
 
-		self.assertTrue(frappe.db.exists("CRM Lead", {"email": "sentcomm@example.com"}))
+		self.assertTrue(frappe.db.exists("CRM Lead", {"email": "sentcomm@jasadani.com"}))
